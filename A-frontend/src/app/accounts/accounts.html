@@ -1,0 +1,64 @@
+<div class="p-3 accounts-wrap">
+  @if (loadService.isLoading()){
+    <div class="d-flex align-items-center gap-2">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <div class="text-muted">Chargement des comptes...</div>
+    </div>
+  }
+
+  @if (accounts$ | async; as state){
+    @if (state.status==RequestStatus.ERROR){
+      <div class="alert alert-danger my-3">
+        {{state.errorMessage}}
+      </div>
+    } @else if (state.status == RequestStatus.SUCCESS){
+
+      <div class="table-card">
+        <div class="table-header">
+          <div>
+            <div class="title">Accounts</div>
+            <div class="subtitle">{{state.accounts?.length || 0}} account(s)</div>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 fancy-table">
+            <thead>
+            <tr>
+              <th>ID</th><th>Balance</th><th>Date</th><th>Type</th><th>CustomerId</th>
+            </tr>
+            </thead>
+
+            <tbody>
+              @for (acc of state.accounts; track trackById; let i = $index){
+                <tr class="row-anim" [style.animationDelay]="(i * 35) + 'ms'">
+                  <td class="mono">{{acc.id}}</td>
+
+                  <td class="balance">
+                    <!-- si tu veux pas le pipe, remets {{acc.balance}} -->
+                    {{acc.balance | currency:'MAD':'symbol':'1.2-2'}}
+                  </td>
+
+                  <td class="muted">
+                    {{acc.createdAt | date:'yyyy-MM-dd HH:mm'}}
+                  </td>
+
+                  <td>
+                  <span class="badge-pill" [ngClass]="typeBadgeClass(acc.type)">
+                    {{acc.type}}
+                  </span>
+                  </td>
+
+                  <td class="mono">{{acc.customerId}}</td>
+                </tr>
+              }
+            </tbody>
+
+          </table>
+        </div>
+      </div>
+    }
+  }
+</div>

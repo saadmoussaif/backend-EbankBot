@@ -1,0 +1,109 @@
+.accounts-wrap{
+  animation: pageIn 220ms ease-out;
+}
+
+@keyframes pageIn{
+  from{ opacity:0; transform: translateY(6px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+.table-card{
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,.07);
+  border: 1px solid rgba(0,0,0,.06);
+  overflow: hidden;
+}
+
+.table-header{
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+}
+
+.title{
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.subtitle{
+  font-size: 12px;
+  color: rgba(0,0,0,.55);
+  margin-top: 2px;
+}
+
+.fancy-table thead th{
+  position: sticky;
+  top: 0;
+  background: linear-gradient(180deg, #f8fafc, #ffffff);
+  z-index: 1;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: rgba(0,0,0,.6);
+  border-bottom: 1px solid rgba(0,0,0,.07);
+}
+
+.fancy-table tbody tr{
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+.fancy-table tbody tr:hover{
+  transform: translateY(-1px);
+  background: rgba(13,110,253,.04);
+  box-shadow: 0 10px 22px rgba(0,0,0,.06);
+}
+
+.mono{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12.5px;
+}
+
+.muted{
+  color: rgba(0,0,0,.55);
+  font-size: 13px;
+}
+
+.balance{
+  font-weight: 700;
+}
+
+/* animation d’apparition ligne par ligne */
+.row-anim{
+  opacity: 0;
+  transform: translateY(10px);
+  animation: rowIn 420ms cubic-bezier(.2,.9,.2,1) forwards;
+}
+
+@keyframes rowIn{
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+/* badges type */
+.badge-pill{
+  display:inline-flex;
+  align-items:center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(0,0,0,.08);
+}
+
+.badge-current{
+  background: rgba(25,135,84,.10);
+  border-color: rgba(25,135,84,.25);
+}
+
+.badge-saving{
+  background: rgba(13,110,253,.10);
+  border-color: rgba(13,110,253,.25);
+}
+
+.badge-default{
+  background: rgba(108,117,125,.10);
+  border-color: rgba(108,117,125,.25);
+}
